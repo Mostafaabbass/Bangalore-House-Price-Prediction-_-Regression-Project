@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=-1, shrink-to-fit-no">
+
+    <title>House Price Predicting</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        label {
+            font-weight: 500;
+                margin-bottom: 5px;
+        }
+        .part{
+                margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body class="bg-dark">
+    <div class="container">
+        <div class="row">
+            <div class="card" style="margin-top:50px ;padding: 0; width: 100%; height: 100%;">
+                <div class="card-header" style="text-align: center;">
+                    <h1>Welcome to House price Predictor</h1>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        <div class="row">
+                            <div class="col-md-6 form-group part" style="text-align: center;">
+                                <label><b>Select The Location:</b>  </label>
+                                <select class="selectpicker form-control" required="1" id="location" name="location">
+                                    {% for location in locations %}
+                                        <option value="{{ location }}">{{ location }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-6 form-group part" style="text-align: center;">
+                                <label>Enter BHK: </label>
+                                <input type="text" name="bhk" id="bhk" placeholder="Enter BHK" class="form-control">
+
+                            </div>
+
+                            <div class="col-md-6 form-group part" style="text-align: center;">
+                                <label>Enter Number of The Bathrooms: </label>
+                                <input type="text" name="bath" id="" placeholder="Enter Number of The Bathrooms"
+                                    class="form-control">
+
+                            </div>
+
+                            <div class="col-md-6 form-group part" style="text-align: center;">
+                                <label>Enter Total Square Feet: </label>
+                                <input type="text" name="sqft" id="sqft" placeholder="Enter Total Square Feet"
+                                    class="form-control">
+
+                            </div>
+                            <div class="col-md-12 form-group">
+                                <button class="btn btn-primary form-control" onclick="send_data()">Predict Price</button>
+                            </div>
+                        </div>
+
+                    </form>
+                    <br>
+                    <div class="col-md-12" style="text-align: center;">
+                        <h3><span id="prediction"></span></h3>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function form_handler(event) {
+            event.preventDefault(); // Don't submit the form normally
+        }
+
+        function send_data() {
+            document.querySelector('form').addEventListener("submit", form_handler);
+            var fd = new FormData(document.querySelector('form'));
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', '/predict', true);
+            document.getElementById("prediction").innerHTML = "Wait Predicting Price!....";
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState == XMLHttpRequest.DONE) {
+                    document.getElementById('prediction').innerHTML = "Prediction: ₹ " + xhr.responseText;
+                }
+            };
+
+            xhr.onload = function() {};
+
+            // سطر مهم جداً قد لا يظهر بوضوح في الصورة ولكنه أساسي لإرسال البيانات
+            xhr.send(fd);
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
+        integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y"
+        crossorigin="anonymous"></script>
+
+</body>
+
+</html>
